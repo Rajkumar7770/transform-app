@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { T } from "../tokens";
-import { Card, CardTitle, Badge, Alert, Btn, Input } from "../components/ui";
+import { Card, CardTitle, Badge, Alert, Btn } from "../components/ui";
 import { EXERCISES } from "../data/constants";
 import type { AppData } from "../types";
 
@@ -22,7 +22,7 @@ const OVERLOAD_RULES = [
 
 interface Props { data: AppData; setData: (u: AppData | ((p: AppData) => AppData)) => void; }
 
-export const Workout: React.FC<Props> = ({ data, setData }) => {
+export const Workout: React.FC<Props> = ({ setData }) => {
   const [week, setWeek] = useState<WeekType>("A");
   const [activeDay, setActiveDay] = useState<DayKey>("pushA");
   const [weights, setWeights] = useState<Record<string, string>>({});

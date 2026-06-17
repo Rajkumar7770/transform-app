@@ -109,9 +109,10 @@ export const Btn: React.FC<BtnProps> = ({
 interface BadgeProps {
   children: React.ReactNode;
   color?: string;
+  style?: React.CSSProperties;
 }
-export const Badge: React.FC<BadgeProps> = ({ children, color = T.gym }) => (
-  <span className="badge" style={{ color, background: color + "22" }}>
+export const Badge: React.FC<BadgeProps> = ({ children, color = T.gym, style }) => (
+  <span className="badge" style={{ color, background: color + "22", ...style }}>
     {children}
   </span>
 );
@@ -120,9 +121,10 @@ export const Badge: React.FC<BadgeProps> = ({ children, color = T.gym }) => (
 interface AlertProps {
   children: React.ReactNode;
   type?: "tip" | "warn" | "success" | "danger";
+  style?: React.CSSProperties;
 }
-export const Alert: React.FC<AlertProps> = ({ children, type = "tip" }) => (
-  <div className={`alert alert--${type}`}>{children}</div>
+export const Alert: React.FC<AlertProps> = ({ children, type = "tip", style }) => (
+  <div className={`alert alert--${type}`} style={style}>{children}</div>
 );
 
 // ─── Field (Input wrapper) ────────────────────────────────────────────────

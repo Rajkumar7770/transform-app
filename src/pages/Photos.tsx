@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { T } from "../tokens";
-import { Card, CardTitle, Btn, Badge, Input } from "../components/ui";
+import { Card, CardTitle, Btn, Badge } from "../components/ui";
 import type { AppData, PhotoEntry } from "../types";
 
 interface Props { data: AppData; setData: (u: AppData | ((p: AppData) => AppData)) => void; }

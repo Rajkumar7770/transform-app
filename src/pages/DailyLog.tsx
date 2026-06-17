@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { T } from "../tokens";
-import { Card, CardTitle, StatBox, Btn, Alert } from "../components/ui";
+import { Card, CardTitle, StatBox, Btn } from "../components/ui";
 import type { AppData, DailyLogEntry } from "../types";
 
 const MOOD_EMOJIS = ["😫", "😕", "😐", "🙂", "😄"];
@@ -21,7 +21,7 @@ export const DailyLog: React.FC<Props> = ({ data, setData }) => {
   const allLogs = Object.entries(data.dailyLogs).sort(([a], [b]) => b.localeCompare(a));
 
   const avgMood   = allLogs.length ? +(allLogs.reduce((a, [,l]) => a + l.mood, 0) / allLogs.length).toFixed(1) : 0;
-  const avgEnergy = allLogs.length ? +(allLogs.reduce((a, [,l]) => a + l.energy, 0) / allLogs.length).toFixed(1) : 0;
+  // const avgEnergy = allLogs.length ? +(allLogs.reduce((a, [,l]) => a + l.energy, 0) / allLogs.length).toFixed(1) : 0;
   const gymDays   = allLogs.filter(([,l]) => l.gymDone).length;
   const proteinDays = allLogs.filter(([,l]) => l.proteinHit).length;
 

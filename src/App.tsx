@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useStore } from "./useStore";
 import { Sidebar, MobileNav } from "./components/Sidebar";
@@ -15,7 +15,7 @@ import { T }          from "./tokens";
 import type { NavId } from "./types";
 import "./styles/index.scss";
 
-const pageVariants = {
+const pageVariants: any = {
   initial:  { opacity: 0, y: 12 },
   animate:  { opacity: 1, y: 0, transition: { duration: 0.28, ease: "easeOut" } },
   exit:     { opacity: 0, y: -8, transition: { duration: 0.18 } },
