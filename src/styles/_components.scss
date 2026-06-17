@@ -1,0 +1,563 @@
+@use '../styles/variables' as *;
+
+// ─── Card ──────────────────────────────────────────────────────────────────
+.card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 20px;
+  margin-bottom: 16px;
+  animation: slideIn 0.35s ease both;
+  position: relative;
+  overflow: hidden;
+
+  &--accent-gym   { border-color: rgba($gym, 0.4); }
+  &--accent-dev   { border-color: rgba($dev, 0.4); }
+  &--accent-green { border-color: rgba($green, 0.4); }
+  &--glass {
+    background: rgba($surface, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+
+    &-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    &-text {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: $text-muted;
+    }
+  }
+}
+
+// ─── Stat Box ─────────────────────────────────────────────────────────────
+.stat-box {
+  background: $surface2;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 18px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: $transition;
+  animation: countUp 0.5s ease both;
+
+  &:hover {
+    border-color: $border-light;
+    transform: translateY(-2px);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.03));
+    pointer-events: none;
+  }
+
+  &__label {
+    font-size: 10px;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  &__value {
+    font-family: $font-mono;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 6px 0 2px;
+    line-height: 1;
+  }
+
+  &__sub {
+    font-size: 11px;
+    color: $text-muted;
+  }
+}
+
+// ─── Progress Bar ─────────────────────────────────────────────────────────
+.progress-bar {
+  border-radius: 999px;
+  overflow: hidden;
+  background: $surface3;
+
+  &__fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+  }
+}
+
+// ─── Button ───────────────────────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: $font-sans;
+  font-weight: 700;
+  font-size: 13px;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+
+  &:hover   { opacity: 0.87; transform: translateY(-1px); }
+  &:active  { transform: translateY(0) scale(0.98); }
+
+  &--sm    { padding: 6px 14px; font-size: 12px; border-radius: 8px; }
+  &--lg    { padding: 12px 28px; font-size: 14px; }
+  &--full  { width: 100%; }
+  &--outline {
+    background: transparent;
+    border: 1px solid $border;
+    color: $text-dim;
+    &:hover { border-color: $gym; color: $gym; background: $gym-dim; }
+  }
+  &--ghost {
+    background: $surface2;
+    color: $text-dim;
+    &:hover { background: $surface3; }
+  }
+
+  // Ripple
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  &:active::after { opacity: 1; }
+}
+
+// ─── Badge ─────────────────────────────────────────────────────────────────
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// ─── Input / Select wrappers ───────────────────────────────────────────────
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 100px;
+
+  label {
+    font-size: 11px;
+    font-weight: 600;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}
+
+// ─── Alert Banner ─────────────────────────────────────────────────────────
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  line-height: 1.55;
+  border: 1px solid;
+
+  &--tip     { background: $dev-dim;          border-color: $dev;   color: #a5b4fc; }
+  &--warn    { background: $gold-dim;          border-color: $gold;  color: #fcd34d; }
+  &--success { background: $green-dim;         border-color: $green; color: #4ade80; }
+  &--danger  { background: rgba($red, 0.12);   border-color: $red;   color: #f87171; }
+}
+
+// ─── Check Item ────────────────────────────────────────────────────────────
+.check-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid $border;
+  align-items: flex-start;
+  transition: $transition;
+
+  &:hover { background: rgba($surface2, 0.5); }
+  &:last-child { border-bottom: none; }
+
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+    accent-color: $gym;
+  }
+
+  &__text {
+    font-size: 13px;
+    color: $text;
+    transition: $transition;
+
+    &--checked { color: $text-muted; text-decoration: line-through; }
+  }
+
+  &__meta { font-size: 11px; color: $text-muted; margin-top: 2px; }
+}
+
+// ─── Table ─────────────────────────────────────────────────────────────────
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  overflow-x: auto;
+  display: block;
+
+  thead tr {
+    background: $surface3;
+  }
+
+  th {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: $text-muted;
+    text-transform: uppercase;
+    border-bottom: 1px solid $border;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid $border;
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    transition: $transition;
+    &:hover { background: $surface2; }
+    &:last-child td { border-bottom: none; }
+  }
+}
+
+// ─── Tag / Pill ────────────────────────────────────────────────────────────
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: $surface2;
+  border: 1px solid $border;
+  cursor: pointer;
+  font-size: 11px;
+  color: $text-dim;
+  transition: $transition;
+  white-space: nowrap;
+
+  &:hover { border-color: $gym; color: $gym; background: $gym-dim; }
+  &--active { border-color: $gym; color: $gym; background: $gym-dim; }
+}
+
+// ─── Tooltip ───────────────────────────────────────────────────────────────
+.tooltip-box {
+  background: $surface2 !important;
+  border: 1px solid $border !important;
+  border-radius: 10px !important;
+  font-family: $font-sans !important;
+  font-size: 12px !important;
+  color: $text !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important;
+}
+
+// ─── Section Tabs ──────────────────────────────────────────────────────────
+.tab-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid $border;
+  background: $surface2;
+  color: $text-dim;
+  transition: $transition;
+
+  &:hover   { border-color: $border-light; }
+  &--active { background: rgba($gym, 0.18); border-color: rgba($gym, 0.5); color: $gym; }
+}
+
+// ─── Streak Chip ───────────────────────────────────────────────────────────
+.streak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba($gold, 0.12);
+  border: 1px solid rgba($gold, 0.35);
+  color: $gold;
+}
+
+// ─── Heatmap ───────────────────────────────────────────────────────────────
+.heatmap {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+
+  &__cell {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: $surface3;
+    transition: $transition;
+    cursor: pointer;
+    position: relative;
+
+    &--1 { background: rgba($gym, 0.25); }
+    &--2 { background: rgba($gym, 0.50); }
+    &--3 { background: rgba($gym, 0.75); }
+    &--4 { background: $gym; box-shadow: 0 0 6px $gym-glow; }
+
+    &:hover { transform: scale(1.3); z-index: 1; }
+  }
+}
+
+// ─── Achievement Badge ─────────────────────────────────────────────────────
+.achievement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px;
+  border-radius: $radius-md;
+  text-align: center;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+
+  &--unlocked {
+    background: rgba($gold, 0.1);
+    border: 1px solid rgba($gold, 0.35);
+    &:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba($gold, 0.2); }
+  }
+
+  &--locked {
+    background: $surface2;
+    border: 1px solid $border;
+    filter: grayscale(0.8);
+    opacity: 0.55;
+  }
+
+  &__icon  { font-size: 28px; line-height: 1; }
+  &__title { font-size: 12px; font-weight: 700; color: $text; }
+  &__desc  { font-size: 10px; color: $text-muted; line-height: 1.4; }
+}
+
+// ─── DevOps Phase Card ─────────────────────────────────────────────────────
+.devops-phase {
+  border-radius: $radius-lg;
+  border: 1px solid $border;
+  overflow: hidden;
+  margin-bottom: 16px;
+  animation: slideIn 0.35s ease both;
+
+  &__header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: $transition;
+    &:hover { filter: brightness(1.05); }
+  }
+
+  &__phase-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  &__title    { font-size: 15px; font-weight: 700; color: $text; flex: 1; }
+  &__weeks    { font-size: 11px; color: $text-muted; }
+  &__chevron  { font-size: 12px; color: $text-muted; transition: transform 0.2s; &--open { transform: rotate(180deg); } }
+  &__progress { font-family: $font-mono; font-size: 12px; font-weight: 700; }
+
+  &__body { padding: 0 20px 16px; }
+
+  &__topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid $border;
+    transition: $transition;
+    &:hover { background: rgba($surface2, 0.5); }
+    &:last-child { border-bottom: none; }
+  }
+
+  &__topic-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 2px solid $border;
+    background: $surface3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: $transition;
+    font-size: 11px;
+
+    &--done {
+      border-color: $green;
+      background: $green-dim;
+      color: $green;
+    }
+
+    &--project {
+      border-color: $gold;
+      background: $gold-dim;
+      color: $gold;
+    }
+  }
+
+  &__topic-content { flex: 1; }
+  &__topic-name    { font-size: 13px; color: $text; font-weight: 500; margin-bottom: 3px; }
+  &__topic-practice { font-size: 11px; color: $text-muted; }
+  &__topic-day     { font-size: 10px; font-family: $font-mono; color: $text-muted; padding: 2px 6px; border-radius: 4px; background: $surface3; white-space: nowrap; }
+
+  &__study-log {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: $radius-sm;
+    background: $surface3;
+    border: 1px solid $border;
+
+    label { font-size: 11px; color: $text-muted; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 5px; }
+    textarea { min-height: 60px; margin-bottom: 8px; }
+  }
+}
+
+// ─── Daily Study Log Panel ─────────────────────────────────────────────────
+.study-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+// ─── Body Measurements ─────────────────────────────────────────────────────
+.measure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+// ─── Photo Grid ────────────────────────────────────────────────────────────
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+
+  &__card {
+    border-radius: $radius-md;
+    overflow: hidden;
+    border: 1px solid $border;
+    background: $surface2;
+    transition: $transition;
+
+    &:hover { border-color: $gym; transform: translateY(-3px); }
+
+    img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+    }
+
+    &-footer {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: $text-dim;
+    }
+  }
+}
+
+// ─── Daily Log ─────────────────────────────────────────────────────────────
+.mood-bar {
+  display: flex;
+  gap: 6px;
+
+  &__btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid $border;
+    background: $surface2;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: $transition;
+
+    &:hover   { border-color: $gym; transform: scale(1.1); }
+    &--active { border-color: $gym; background: $gym-dim; transform: scale(1.15); }
+  }
+}
+
+// ─── Grid helpers ──────────────────────────────────────────────────────────
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; @media (max-width: 900px) { grid-template-columns: 1fr; } }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; @media (max-width: 900px) { grid-template-columns: 1fr; } }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; @media (max-width: 900px) { grid-template-columns: 1fr 1fr; } @media (max-width: 500px) { grid-template-columns: 1fr; } }
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
