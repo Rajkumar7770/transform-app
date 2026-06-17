@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "TRANSFORM",
+    "slug": "transform-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#080B12",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.transform.tracker",
+      "backgroundColor": "#080B12"
+    },
+    "android": {
+      "package": "com.transform.tracker",
+      "adaptiveIcon": {
+        "backgroundColor": "#080B12",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": []
+  }
+}
